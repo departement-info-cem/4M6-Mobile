@@ -12,7 +12,12 @@ hide_table_of_contents: true
 
 :::tip Avant la séance
 
+<<<<<<< Updated upstream
 - Avoir un compte GitHub et **Claude Pro** actif.
+=======
+- Avoir un compte GitHub.
+- Avoir **ton propre compte** actif pour **un** outil IA : Claude Code (Claude Pro, décrit dans le cours), Codex ou Antigravity. Le collège installe les outils, mais ne fournit pas de compte : voir [quel compte choisir](../03-recettes/04-autres-outils-ia.mdx).
+>>>>>>> Stashed changes
 - Avoir sous la main ton TP2 et ton TP3 de 3M5 (ou au moins te rappeler les énoncés) :
   - [TP2 3M5 : Interface graphique Android](https://info.cegepmontpetit.ca/3M5-Intro-Mobile/tp/tp2)
   - [TP3 3M5 : Appli Android](https://info.cegepmontpetit.ca/3M5-Intro-Mobile/tp/tp3)
@@ -63,14 +68,15 @@ gh auth status
 
 ## Exercice 2 : Claude refait les TP2 et TP3 de 3M5 <Etiquette type="claude" />
 
-1. Dans un terminal, place-toi **à la racine de ton repo d'exercices** et lance Claude Code :
+1. Dans un terminal, place-toi **à la racine de ton repo d'exercices** et lance Claude Code (`codex` ou `agy` si c'est ton outil) :
 
 ```bash
 claude
 ```
 
-2. Passe en **mode plan** (`Shift+Tab` jusqu'à « plan mode »). Donne-lui les deux énoncés (les liens ci-dessus) et demande-lui un plan pour produire les deux TPs dans `ex02-tp-3M5/`.
+2. Passe en **mode plan** (`Shift+Tab` jusqu'à « plan mode »; [autres outils](../03-recettes/04-autres-outils-ia.mdx)). Donne-lui les deux énoncés (les liens ci-dessus) et demande-lui un plan pour produire les deux TPs dans `ex02-tp-3M5/`.
 3. **Lis le plan** avant d'accepter. Note dans `ex02-tp-3M5/IA.md` :
+   - l'outil et le modèle utilisés;
    - ce que Claude a prévu que tu n'aurais pas fait;
    - ce qui te semble faux ou risqué;
    - ce que tu lui as demandé de changer.

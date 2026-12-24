@@ -13,7 +13,8 @@ hide_table_of_contents: true
 :::tip Avant la séance
 
 - Ton repo du fil rouge est sur GitHub et `main` est poussé.
-- Installe l'app **Claude** sur ton téléphone et connecte-toi avec ton compte Claude Pro.
+- Installe l'app de ton outil sur ton téléphone (**Claude**, ou ChatGPT pour Codex) et connecte-toi avec **ton propre compte**.
+- Codex ou Antigravity : lis la section [Avec Codex ou Antigravity](#autres-outils) et vérifie que ton forfait donne accès au cloud. Sinon, trouve un coéquipier pour la séance.
 - Une tâche = une branche : aujourd'hui, la branche se fait **ailleurs que sur ta machine**.
 
 :::
@@ -26,7 +27,7 @@ hide_table_of_contents: true
 
 Les postes du labo s'effacent quand tu te déconnectes. Une session `claude` lancée en classe meurt avec eux, au milieu de son travail.
 
-Une **session cloud** de Claude Code tourne dans une machine virtuelle d'Anthropic : elle clone ton repo GitHub, travaille, lance les tests, pousse une **branche**. Rien à garder allumé. Tu la suis depuis [claude.ai/code](https://claude.ai/code) ou l'app mobile (onglet **Code**). C'est inclus dans Claude Pro, et ça compte dans **le même quota** que le reste.
+Une **session cloud** de Claude Code tourne dans une machine virtuelle d'Anthropic : elle clone ton repo GitHub, travaille, lance les tests, pousse une **branche**. Rien à garder allumé. Tu la suis depuis [claude.ai/code](https://claude.ai/code) ou l'app mobile (onglet **Code**). C'est inclus dans le forfait Claude Pro, et ça compte dans **le même quota** que le reste.
 
 Au labo, la connexion Claude est perdue à chaque déconnexion : `claude auth login` en début de séance ([recette](../03-recettes/01-claude-cli.mdx)).
 
@@ -43,6 +44,25 @@ Ce qui **survit** à la déconnexion :
 | Poste du labo | dossier de travail, session `claude`, connexion Claude | non |
 | GitHub | ton code, tes branches, tes PR | oui |
 | Ton compte Claude | les sessions **cloud** et leur historique | oui |
+
+## Avec Codex ou Antigravity {#autres-outils}
+
+L'objectif est le même pour tous : confier une tâche à une machine distante, récupérer une **branche**, la relire et la tester chez toi. Les étapes ci-dessous sont celles de Claude; voici ce qui change.
+
+| Étape | Codex | Antigravity |
+|---|---|---|
+| Lancer une tâche | sur le web ou dans l'app de bureau, **Work in > Cloud** | `agy --remote-agent`, le web ou l'app |
+| Brancher GitHub | à la création de l'environnement | connecter le repo au projet (compte Google personnel) |
+| Limiter l'accès (ex. 1) | réglages de l'environnement : **Limit Git access to selected repositories** | ne connecter que le repo du fil rouge |
+| Installer le SDK Android (ex. 3) | champ **Install script** de l'environnement | `/env-setup` |
+| Suivre le soir (ex. 4) | app ChatGPT | le web |
+| Récupérer le travail | `git fetch` et la branche | pousser depuis **Review Changes**, puis `git fetch` |
+
+- `claude --cloud`, `claude --teleport` et Remote Control, tels que décrits plus bas, sont propres à Claude Code : à l'exercice 4, lance plutôt la tâche depuis l'interface de ton outil.
+- Le script Android du prof est écrit pour l'environnement de Claude : ailleurs, il faudra peut-être l'adapter.
+- Pas d'accès au cloud avec ton forfait : fais les exercices en équipe de deux, chacun relit et teste la branche sur son poste.
+
+Références : [environnements cloud de Codex](https://learn.chatgpt.com/docs/environments/cloud-environments) · [agents distants d'Antigravity](https://www.antigravity.google/docs/remote-agents)
 
 ## Exercice 1 : brancher GitHub <Etiquette type="main" />
 
@@ -120,7 +140,7 @@ Pour aller plus loin : l'action GitHub de Claude répond à `@claude` dans une i
 
 :::caution Quota
 
-Une session cloud consomme le même forfait Claude Pro que le terminal. Trois sessions en parallèle le vident trois fois plus vite. Une tâche du soir bien découpée vaut mieux que trois vagues.
+Une session cloud consomme le même forfait que le terminal : **le tien**. Trois sessions en parallèle le vident trois fois plus vite. Une tâche du soir bien découpée vaut mieux que trois vagues.
 
 :::
 

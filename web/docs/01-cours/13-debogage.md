@@ -119,7 +119,7 @@ adb logcat -c
 adb logcat -d -s AppMystere:* OkHttp:* AndroidRuntime:* > logs/android.log
 ```
 
-Puis ajoute à la racine un `CLAUDE.md` qui explique à Claude comment s'en servir : « Pour diagnostiquer, lance `./repro.sh` puis lis `logs/`. Ne corrige rien avant d'avoir trouvé la cause dans les logs. »
+Puis ajoute à la racine un `AGENTS.md` (importé par `CLAUDE.md` si tu utilises Claude Code, voir la [recette](../03-recettes/04-autres-outils-ia.mdx)) qui explique à l'IA comment s'en servir : « Pour diagnostiquer, lance `./repro.sh` puis lis `logs/`. Ne corrige rien avant d'avoir trouvé la cause dans les logs. »
 
 ### Étape 4 : Claude avec des yeux <Etiquette type="claude" />
 

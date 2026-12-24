@@ -67,7 +67,7 @@ Sans Claude, dans `docs/PLAN-UI.md` de ton repo de TP1 :
 
 ### 2. Écrire les règles anti-dérive <Etiquette type="main" />
 
-Crée `CLAUDE.md` à la racine du repo. Claude le lit à chaque session. Mets-y au moins :
+Crée `AGENTS.md` à la racine du repo : ton outil IA le lit à chaque session. Avec Claude Code, ajoute un `CLAUDE.md` d'une seule ligne, `@AGENTS.md`, qui l'importe ([pourquoi](../03-recettes/04-autres-outils-ia.mdx)). Mets au moins ceci dans `AGENTS.md` :
 
 - aucune couleur ni `dp` en dur dans un écran : tout passe par le thème de `:commun`;
 - aucun texte en dur : `strings.xml`, français **et** anglais;
@@ -78,7 +78,7 @@ Crée `CLAUDE.md` à la racine du repo. Claude le lit à chaque session. Mets-y 
 
 ### 3. Générer avec un plan <Etiquette type="claude" />
 
-1. Lance `claude` à la racine, passe en **mode plan** (`Shift+Tab`).
+1. Lance `claude` à la racine, passe en **mode plan** (`Shift+Tab`; [autres outils](../03-recettes/04-autres-outils-ia.mdx)).
 2. Demande un plan pour créer le projet à 3 modules (`:commun`, `:enseignant`, `:etudiant`) et les écrans de `docs/PLAN-UI.md`, avec des données factices.
 3. **Lis le plan.** Refuse-le s'il ajoute des écrans, des bibliothèques ou une architecture que tu n'as pas demandés. Fais-le découper en étapes (ex. : modules et thème, puis app enseignant, puis app étudiant).
 4. Accepte, une étape à la fois.
@@ -104,14 +104,14 @@ Sans Claude, choisis un écran et réponds dans `IA.md` : d'où viennent ses don
 
 ## Exercice IA web ou IA avec le code (si le temps le permet)
 
-Même modèle (Claude), même demande, une seule différence : **l'accès au projet**. Le professeur fournit le projet `NotesDepart` (une petite app de notes, avec ses conventions).
+Même fournisseur (Claude, ou celui de ton outil), même demande, une seule différence : **l'accès au projet**. Le professeur fournit le projet `NotesDepart` (une petite app de notes, avec ses conventions).
 
 La demande, à donner **telle quelle** aux deux IA :
 
 > Dans mon app Android Compose de notes, ajoute un écran de demande de révision : un champ « motif » (au moins 10 caractères), un bouton « Envoyer » qui enregistre la demande puis revient à l'écran précédent, et un bouton « Annuler ». On y accède avec le bouton « Demander une révision » de l'écran de détail d'une note.
 
-1. <Etiquette type="claude" /> Branche `ia-web` : la demande dans claude.ai (conversation web), **sans lui coller de fichiers**; copie-colle sa réponse, fais compiler, note le temps et chaque correction, commite.
-2. <Etiquette type="claude" /> Branche `ia-cli` depuis `main` : la même demande à `claude` lancé à la racine du projet. Compile, teste, commite, note le temps.
+1. <Etiquette type="claude" /> Branche `ia-web` : la demande dans claude.ai (ou le site de ton outil : ChatGPT, Gemini), en conversation web, **sans lui coller de fichiers**; copie-colle sa réponse, fais compiler, note le temps et chaque correction, commite.
+2. <Etiquette type="claude" /> Branche `ia-cli` depuis `main` : la même demande à `claude` (ou `codex`, `agy`) lancé à la racine du projet. Compile, teste, commite, note le temps.
 3. <Etiquette type="main" /> Compare les deux branches (`git diff main ia-web`, `git diff main ia-cli`) dans `COMPARAISON.md` : compile du premier coup? fichiers modifiés? noms inventés? textes ou couleurs en dur? conventions de `CONVENTIONS.md` respectées? temps total?
 
 Puis, en une phrase : l'IA web n'est pas moins intelligente, il lui manquait le contexte. Si tu lui colles des fichiers, qui choisit lesquels?

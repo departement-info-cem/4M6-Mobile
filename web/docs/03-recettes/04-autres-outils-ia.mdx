@@ -1,0 +1,97 @@
+---
+title: Codex ou Antigravity au lieu de Claude Code
+description: Les outils IA acceptés dans le cours, leur installation et l'équivalent de chaque commande de Claude Code
+hide_table_of_contents: true
+---
+
+# Codex ou Antigravity au lieu de Claude Code
+
+Le cours décrit **Claude Code**. Tu peux utiliser **Codex** (OpenAI) ou **Antigravity** (Google) à la place : mêmes exercices, mêmes exigences, même défense. Quand une page dit « Claude », lis « ton outil IA ».
+
+- Le **compte** est le tien : le collège n'en fournit pas. Tu gères ton forfait et ton quota.
+- Un autre outil (Copilot, Cursor, etc.) : seulement avec l'accord du professeur, et sans soutien technique.
+- Indique dans chaque `IA.md` l'**outil et le modèle** utilisés.
+
+## Quel compte?
+
+| Outil | Compte | Forfait |
+|---|---|---|
+| Claude Code | Claude | payant (Claude Pro ou plus) |
+| Codex | ChatGPT | payant (Plus ou plus); inclus dans le forfait gratuit, avec un usage limité |
+| Antigravity | Google **personnel** | gratuit, avec un quota qui se renouvelle chaque semaine; plus de quota avec un forfait payant |
+
+Les forfaits changent souvent, et certains services exigent d'avoir 18 ans : vérifie les conditions sur le site officiel **avant** de payer. Un forfait gratuit est accepté, mais son quota peut se vider en pleine séance. Si c'est un problème pour toi, parles-en au professeur dès la première semaine : les exercices 🤖 faits en classe peuvent se faire en équipe de deux.
+
+## Installer et se connecter
+
+Au labo, passe directement à la connexion. Chez toi, installe d'abord l'outil, puis ouvre un **nouveau** terminal.
+
+### Codex
+
+Windows (PowerShell) :
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+```
+
+Mac ou Linux :
+
+```bash
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
+
+Connexion, vérification, puis lancement dans le dossier du repo :
+
+```bash
+codex login
+codex login status
+codex
+```
+
+### Antigravity
+
+Windows (PowerShell) :
+
+```powershell
+irm https://antigravity.google/cli/install.ps1 | iex
+```
+
+Mac ou Linux :
+
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
+
+Connexion, vérification, puis lancement dans le dossier du repo :
+
+```bash
+agy login
+agy --version
+agy
+```
+
+## Équivalences
+
+| Dans le cours (Claude Code) | Codex | Antigravity |
+|---|---|---|
+| `claude` | `codex` | `agy` |
+| mode plan (`Shift+Tab`) | `/plan` | `Shift+Tab` jusqu'à « plan », ou `/plan` |
+| repartir à neuf : `/clear` | `/clear` | `/clear` |
+| générer le fichier de règles : `/init` | `/init` | demande-lui d'écrire un `AGENTS.md` |
+| fichier de règles : `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` |
+| régler les permissions | `/permissions` | `/permissions` |
+| bac à sable : `/sandbox` | actif par défaut | `agy --sandbox` |
+| mode « yolo », **seulement** en machine isolée | `--yolo` | `--dangerously-skip-permissions` |
+| session cloud | Codex cloud | agents distants : `agy --remote-agent` |
+
+Une commande ne marche pas? Tape `/` dans l'outil pour voir la liste : ces outils changent vite.
+
+## Un seul fichier de règles : `AGENTS.md`
+
+Écris tes règles dans `AGENTS.md`, à la racine du repo, quel que soit ton outil : Codex et Antigravity le lisent directement. Avec Claude Code, ajoute à côté un `CLAUDE.md` d'une seule ligne, qui l'importe :
+
+```markdown title="CLAUDE.md"
+@AGENTS.md
+```
+
+Références : [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) · [modes d'Antigravity](https://www.antigravity.google/docs/cli/modes) · [forfaits d'Antigravity](https://www.antigravity.google/docs/plans) · [mémoire de Claude Code](https://code.claude.com/docs/en/memory)

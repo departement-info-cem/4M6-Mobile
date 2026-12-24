@@ -70,7 +70,7 @@ let benoit = {
 
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
-  // H27 : 30 séances. 🤖 = Claude Code, ✍️ = à la main, 📝 = test papier 10 min, 💻 = examen sans IA
+  // H27 : 30 séances. 🤖 = avec IA (Claude Code ou équivalent), ✍️ = à la main, 📝 = test papier 10 min, 💻 = examen sans IA
   docs: [
     {
       type: "doc",
@@ -90,7 +90,7 @@ const sidebars = {
       id: "cours/revision",
       customProps: {
         description: "Retour sur le choc, qui fait quoi (Claude, toi, le prof), Claude produit l'interface du TP1 après un plan",
-        evaluation: "Établissement choisi, PLAN-UI.md et CLAUDE.md",
+        evaluation: "Établissement choisi, PLAN-UI.md et AGENTS.md",
         avancementLabel: "TP1",
         avancement: 0.25,
         calendrier: {

@@ -1,10 +1,12 @@
 ---
 title: Bien commencer avec Claude
-description: Les 3 réflexes pour coder avec Claude Code, et un exemple de CLAUDE.md
+description: Les 3 réflexes pour coder avec Claude Code, et un exemple de fichier de règles AGENTS.md
 hide_table_of_contents: true
 ---
 
 # Bien commencer avec Claude
+
+Ces réflexes valent aussi pour Codex et Antigravity; seules les commandes changent : voir les [équivalences](04-autres-outils-ia.mdx#équivalences).
 
 ## 1. Planifier avant de coder
 
@@ -28,15 +30,17 @@ Pour un bogue, colle le **message d'erreur exact** ou les logs (Logcat, console 
 - Avant de commiter, **lis le diff**. Pour chaque ligne, tu dois pouvoir dire pourquoi elle est là : c'est ce qu'on te demandera à la défense.
 - Si Claude part dans le décor, `git restore .` puis `/clear` valent mieux que dix messages pour le corriger.
 
-## Le `CLAUDE.md`
+## Le fichier de règles : `AGENTS.md`
 
-Un fichier court à la **racine du repo**. Claude le relit à chaque session : c'est là que vont les conventions et les commandes, pour ne pas les répéter à chaque demande. Court veut dire **moins de 40 lignes** : ce qui n'aide pas Claude à chaque tâche n'a rien à y faire.
+Un fichier court à la **racine du repo**. Ton outil IA le relit à chaque session : c'est là que vont les conventions et les commandes, pour ne pas les répéter à chaque demande. Court veut dire **moins de 40 lignes** : ce qui n'aide pas Claude à chaque tâche n'a rien à y faire.
 
-`/init` en génère un premier jet à partir du code : relis-le et coupe.
+Avec Claude Code, ajoute un `CLAUDE.md` d'une seule ligne, `@AGENTS.md`, qui l'importe. Codex et Antigravity lisent `AGENTS.md` directement.
+
+Ton outil peut en écrire un premier jet à partir du code : relis-le et coupe.
 
 Exemple pour le projet fil rouge :
 
-```markdown title="CLAUDE.md"
+```markdown title="AGENTS.md"
 # Mes notes (4M6, hiver 2027)
 
 Serveur Spring Boot dans `serveur/`, deux apps Android Compose dans `android/`
@@ -65,6 +69,6 @@ Serveur Spring Boot dans `serveur/`, deux apps Android Compose dans `android/`
 - Aucun secret dans le code ni dans `application.properties` commité.
 ```
 
-Quand Claude refait la même erreur deux fois, ajoute une ligne au `CLAUDE.md` : c'est le bon réflexe.
+Quand Claude refait la même erreur deux fois, ajoute une ligne à `AGENTS.md` : c'est le bon réflexe.
 
 Référence : [Bonnes pratiques Claude Code](https://code.claude.com/docs/en/best-practices)
