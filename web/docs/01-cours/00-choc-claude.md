@@ -12,7 +12,7 @@ hide_table_of_contents: true
 
 :::tip Avant la séance
 
-- Avoir un compte GitHub et **Claude Pro** actif (le collège fournit l'accès, voir le professeur).
+- Avoir un compte GitHub et **Claude Pro** actif.
 - Avoir sous la main ton TP2 et ton TP3 de 3M5 (ou au moins te rappeler les énoncés) :
   - [TP2 3M5 : Interface graphique Android](https://info.cegepmontpetit.ca/3M5-Intro-Mobile/tp/tp2)
   - [TP3 3M5 : Appli Android](https://info.cegepmontpetit.ca/3M5-Intro-Mobile/tp/tp3)
