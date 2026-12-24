@@ -14,7 +14,7 @@ hide_table_of_contents: true
 
 - Ton repo du fil rouge est sur GitHub et `main` est poussé.
 - Installe l'app de ton outil sur ton téléphone (**Claude**, ou ChatGPT pour Codex) et connecte-toi avec **ton propre compte**.
-- Codex ou Antigravity : lis la section [Avec Codex ou Antigravity](#autres-outils) et vérifie que ton forfait donne accès au cloud. Sinon, trouve un coéquipier pour la séance.
+- Codex ou Antigravity : lis la section [Avec Codex ou Antigravity](#autres-outils) et vérifie **avant la séance** que ton compte donne accès au cloud (ChatGPT Plus ou Google AI Pro).
 - Une tâche = une branche : aujourd'hui, la branche se fait **ailleurs que sur ta machine**.
 
 :::
@@ -60,7 +60,7 @@ L'objectif est le même pour tous : confier une tâche à une machine distante, 
 
 - `claude --cloud`, `claude --teleport` et Remote Control, tels que décrits plus bas, sont propres à Claude Code : à l'exercice 4, lance plutôt la tâche depuis l'interface de ton outil.
 - Le script Android du prof est écrit pour l'environnement de Claude : ailleurs, il faudra peut-être l'adapter.
-- Pas d'accès au cloud avec ton forfait : fais les exercices en équipe de deux, chacun relit et teste la branche sur son poste.
+- Le cloud n'est pas encore offert sur ton compte : fais les exercices en équipe de deux, chacun relit et teste la branche sur son poste.
 
 Références : [environnements cloud de Codex](https://learn.chatgpt.com/docs/environments/cloud-environments) · [agents distants d'Antigravity](https://www.antigravity.google/docs/remote-agents)
 
