@@ -13,8 +13,8 @@ hide_table_of_contents: true
 :::tip Avant la séance
 
 - Ton repo est poussé : les deux apps compilent et parlent à Léo2000 (local **et** instance déployée).
-- Relis la section **Défense** du [TP1](../tp/tp1) et l'exemple de description d'un appel : entraîne-toi à le raconter pour un autre bouton de ton app.
-- Si tu as fait une défense à blanc, relis les remarques reçues.
+- Relis la section **Conversation d'évaluation** du [TP1](../tp/tp1) et l'exemple de dialogue : entraîne-toi à décrire les 5 étapes pour un autre bouton de ton app.
+- Si tu as fait une conversation à blanc, relis les remarques reçues.
 
 :::
 
@@ -24,7 +24,7 @@ hide_table_of_contents: true
 
 :::info Séance
 
-- Défenses individuelles de 10 minutes, **sans IA**, sur ton code, dans l'ordre affiché au tableau.
+- Courtes conversations individuelles (~5 minutes), **sans IA**, sur ton code, dans l'ordre affiché au tableau (5 étapes → plafond de 0 % à 100 % sur la note du TP1).
 - En attendant ton tour : capsule [HTTP](../capsules/http) et exercice ci-dessous.
 
 :::

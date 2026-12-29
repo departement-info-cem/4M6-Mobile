@@ -1,72 +1,8 @@
 // @ts-check
-
-// Dates H27 PROVISOIRES (relâche la semaine du 1er mars) : à remplacer par le vrai
-// calendrier des groupes dès qu'il est connu. Joris : lundi et mercredi; Benoît : mardi et jeudi.
-let joris = {
-  1: "2027-01-25",
-  2: "2027-01-27",
-  3: "2027-02-01",
-  4: "2027-02-03",
-  5: "2027-02-08",
-  6: "2027-02-10",
-  7: "2027-02-15",
-  8: "2027-02-17",
-  9: "2027-02-22",
-  10: "2027-02-24",
-  11: "2027-03-08",
-  12: "2027-03-10",
-  13: "2027-03-15",
-  14: "2027-03-17",
-  15: "2027-03-22",
-  16: "2027-03-24",
-  17: "2027-03-29",
-  18: "2027-03-31",
-  19: "2027-04-05",
-  20: "2027-04-07",
-  21: "2027-04-12",
-  22: "2027-04-14",
-  23: "2027-04-19",
-  24: "2027-04-21",
-  25: "2027-04-26",
-  26: "2027-04-28",
-  27: "2027-05-03",
-  28: "2027-05-05",
-  29: "2027-05-10",
-  30: "2027-05-12",
-};
-
-let benoit = {
-  1: "2027-01-26",
-  2: "2027-01-28",
-  3: "2027-02-02",
-  4: "2027-02-04",
-  5: "2027-02-09",
-  6: "2027-02-11",
-  7: "2027-02-16",
-  8: "2027-02-18",
-  9: "2027-02-23",
-  10: "2027-02-25",
-  11: "2027-03-09",
-  12: "2027-03-11",
-  13: "2027-03-16",
-  14: "2027-03-18",
-  15: "2027-03-23",
-  16: "2027-03-25",
-  17: "2027-03-30",
-  18: "2027-04-01",
-  19: "2027-04-06",
-  20: "2027-04-08",
-  21: "2027-04-13",
-  22: "2027-04-15",
-  23: "2027-04-20",
-  24: "2027-04-22",
-  25: "2027-04-27",
-  26: "2027-04-29",
-  27: "2027-05-04",
-  28: "2027-05-06",
-  29: "2027-05-11",
-  30: "2027-05-13",
-};
+// Les dates des séances viennent du site du département (fiches des profs, calendrier scolaire, cours annulés ou
+// déplacés) : config.js donne le numéro du cours, et chaque séance son rang, « seance: 13 » pour la 13e rencontre
+// de chaque groupe. Un groupe qui ne suit pas l'ordre commun a son propre numéro : seance: { defaut: 14, "1010": 15 }.
+// Voir le wiki du gabarit (MainDocsCalendar).
 
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
@@ -78,10 +14,7 @@ const sidebars = {
       id: "cours/choc-claude",
       customProps: {
         evaluation: "Repo d'exercices créé",
-        calendrier: {
-          Joris: [{ 1010: joris[1] }],
-          Benoît: [{ 1020: benoit[1] }],
-        },
+        seance: 1,
       },
     },
     {
@@ -93,10 +26,7 @@ const sidebars = {
         evaluation: "Établissement choisi, PLAN-UI.md et AGENTS.md",
         avancementLabel: "TP1",
         avancement: 0.25,
-        calendrier: {
-          Joris: [{ 1010: joris[2] }],
-          Benoît: [{ 1020: benoit[2] }],
-        },
+        seance: 2,
       },
     },
     {
@@ -108,10 +38,7 @@ const sidebars = {
         evaluation: "📝 Test T1 : valeurs, expressions, types",
         avancementLabel: "TP1",
         avancement: 0.4,
-        calendrier: {
-          Joris: [{ 1010: joris[3] }],
-          Benoît: [{ 1020: benoit[3] }],
-        },
+        seance: 3,
       },
     },
     {
@@ -122,10 +49,7 @@ const sidebars = {
         description: "Envoyer des données à Léo2000, DTO côté client, onResponse contre onFailure",
         avancementLabel: "TP1",
         avancement: 0.55,
-        calendrier: {
-          Joris: [{ 1010: joris[4] }],
-          Benoît: [{ 1020: benoit[4] }],
-        },
+        seance: 4,
       },
     },
     {
@@ -136,10 +60,7 @@ const sidebars = {
         description: "Connexion et déconnexion sur Léo2000, le cookie de session; capsule Origin et Referer",
         avancementLabel: "TP1",
         avancement: 0.7,
-        calendrier: {
-          Joris: [{ 1010: joris[5] }],
-          Benoît: [{ 1020: benoit[5] }],
-        },
+        seance: 5,
       },
     },
     {
@@ -147,30 +68,24 @@ const sidebars = {
       label: "6 - 6 langues, travail TP1 📝",
       id: "cours/multilingue",
       customProps: {
-        description: "L'app en 6 langues, temps de travail sur le TP1, défense à blanc sur demande",
+        description: "L'app en 6 langues, temps de travail sur le TP1, conversation à blanc sur demande",
         evaluation: "📝 Test T2 : portée, lambdas, état",
         avancementLabel: "TP1",
         avancement: 0.9,
-        calendrier: {
-          Joris: [{ 1010: joris[6] }],
-          Benoît: [{ 1020: benoit[6] }],
-        },
+        seance: 6,
       },
     },
     {
       type: "doc",
-      label: "7 - Remise TP1, défenses",
+      label: "7 - Remise TP1, conversations",
       id: "cours/remise-tp1",
       className: "remise-tp1",
       customProps: {
-        description: "Défenses du TP1 à la main",
+        description: "Conversations d'évaluation du TP1 sans IA",
         evaluation: "Remise TP1 (10%)",
         avancementLabel: "TP1 - Remis",
         avancement: 1,
-        calendrier: {
-          Joris: [{ 1010: joris[7] }],
-          Benoît: [{ 1020: benoit[7] }],
-        },
+        seance: 7,
       },
     },
     {
@@ -181,10 +96,7 @@ const sidebars = {
         description: "Contrôleur, service, dépôt : suivre une requête dans le code de Léo2000",
         avancementLabel: "TP2",
         avancement: 0.05,
-        calendrier: {
-          Joris: [{ 1010: joris[8] }],
-          Benoît: [{ 1020: benoit[8] }],
-        },
+        seance: 8,
       },
     },
     {
@@ -196,10 +108,7 @@ const sidebars = {
         evaluation: "📝 Test T3 : trace client-serveur, DTO",
         avancementLabel: "TP2",
         avancement: 0.1,
-        calendrier: {
-          Joris: [{ 1010: joris[9] }],
-          Benoît: [{ 1020: benoit[9] }],
-        },
+        seance: 9,
       },
     },
     {
@@ -209,10 +118,7 @@ const sidebars = {
       customProps: {
         avancementLabel: "TP2",
         avancement: 0.2,
-        calendrier: {
-          Joris: [{ 1010: joris[10] }],
-          Benoît: [{ 1020: benoit[10] }],
-        },
+        seance: 10,
       },
     },
     {
@@ -220,10 +126,7 @@ const sidebars = {
       label: "11 - Cycle de vie Spring",
       id: "cours/cycle-vie-spring",
       customProps: {
-        calendrier: {
-          Joris: [{ 1010: joris[11] }],
-          Benoît: [{ 1020: benoit[11] }],
-        },
+        seance: 11,
       },
     },
     {
@@ -232,10 +135,7 @@ const sidebars = {
       id: "cours/spring-par-claude",
       customProps: {
         evaluation: "📝 Test T4 : cycle de vie, trace serveur",
-        calendrier: {
-          Joris: [{ 1010: joris[12] }],
-          Benoît: [{ 1020: benoit[12] }],
-        },
+        seance: 12,
       },
     },
     {
@@ -245,10 +145,7 @@ const sidebars = {
       customProps: {
         description: "Examens intra des sessions passées, à faire sans IA",
         evaluation: "💻 Formatif, sans IA",
-        calendrier: {
-          Joris: [{ 1010: joris[13] }],
-          Benoît: [{ 1020: benoit[13] }],
-        },
+        seance: 13,
       },
     },
     {
@@ -259,10 +156,7 @@ const sidebars = {
       customProps: {
         description: "Papier + machine, sans IA",
         evaluation: "💻 Examen intra (15%)",
-        calendrier: {
-          Joris: [{ 1010: joris[14] }],
-          Benoît: [{ 1020: benoit[14] }],
-        },
+        seance: 14,
       },
     },
     {
@@ -272,10 +166,7 @@ const sidebars = {
       customProps: {
         avancementLabel: "TP2",
         avancement: 0.4,
-        calendrier: {
-          Joris: [{ 1010: joris[15] }],
-          Benoît: [{ 1020: benoit[15] }],
-        },
+        seance: 15,
       },
     },
     {
@@ -285,10 +176,7 @@ const sidebars = {
       customProps: {
         avancementLabel: "TP2",
         avancement: 0.7,
-        calendrier: {
-          Joris: [{ 1010: joris[16] }],
-          Benoît: [{ 1020: benoit[16] }],
-        },
+        seance: 16,
       },
     },
     {
@@ -298,10 +186,7 @@ const sidebars = {
       customProps: {
         avancementLabel: "TP2",
         avancement: 0.85,
-        calendrier: {
-          Joris: [{ 1010: joris[17] }],
-          Benoît: [{ 1020: benoit[17] }],
-        },
+        seance: 17,
       },
     },
     {
@@ -314,10 +199,7 @@ const sidebars = {
         evaluation: "📝 Test T5 : erreurs, codes HTTP · Remise TP2 (15%)",
         avancementLabel: "TP2 - Remis",
         avancement: 1,
-        calendrier: {
-          Joris: [{ 1010: joris[18] }],
-          Benoît: [{ 1020: benoit[18] }],
-        },
+        seance: 18,
       },
     },
     {
@@ -327,10 +209,7 @@ const sidebars = {
       customProps: {
         avancementLabel: "TP3",
         avancement: 0.1,
-        calendrier: {
-          Joris: [{ 1010: joris[19] }],
-          Benoît: [{ 1020: benoit[19] }],
-        },
+        seance: 19,
       },
     },
     {
@@ -340,10 +219,7 @@ const sidebars = {
       customProps: {
         description: "Finir la mise en production du fil rouge",
         evaluation: "📝 Test T6 : déploiement, où tourne quoi",
-        calendrier: {
-          Joris: [{ 1010: joris[20] }],
-          Benoît: [{ 1020: benoit[20] }],
-        },
+        seance: 20,
       },
     },
     {
@@ -354,10 +230,7 @@ const sidebars = {
         description: "Injection SQL et injection JavaScript",
         avancementLabel: "TP3",
         avancement: 0.3,
-        calendrier: {
-          Joris: [{ 1010: joris[21] }],
-          Benoît: [{ 1020: benoit[21] }],
-        },
+        seance: 21,
       },
     },
     {
@@ -366,10 +239,7 @@ const sidebars = {
       id: "cours/injection",
       customProps: {
         description: "Chiffrement et hachage",
-        calendrier: {
-          Joris: [{ 1010: joris[22] }],
-          Benoît: [{ 1020: benoit[22] }],
-        },
+        seance: 22,
       },
     },
     {
@@ -378,10 +248,7 @@ const sidebars = {
       id: "cours/controle-acces",
       customProps: {
         evaluation: "📝 Test T7 : trouver la faille",
-        calendrier: {
-          Joris: [{ 1010: joris[23] }],
-          Benoît: [{ 1020: benoit[23] }],
-        },
+        seance: 23,
       },
     },
     {
@@ -391,10 +258,7 @@ const sidebars = {
       customProps: {
         avancementLabel: "TP3",
         avancement: 0.6,
-        calendrier: {
-          Joris: [{ 1010: joris[24] }],
-          Benoît: [{ 1020: benoit[24] }],
-        },
+        seance: 24,
       },
     },
     {
@@ -402,10 +266,7 @@ const sidebars = {
       label: "25 - CTF 🏴‍☠️",
       id: "cours/ctf",
       customProps: {
-        calendrier: {
-          Joris: [{ 1010: joris[25] }],
-          Benoît: [{ 1020: benoit[25] }],
-        },
+        seance: 25,
       },
     },
     {
@@ -414,10 +275,7 @@ const sidebars = {
       id: "cours/durcir-prod",
       customProps: {
         evaluation: "📝 Test T8 : synthèse sécurité",
-        calendrier: {
-          Joris: [{ 1010: joris[26] }],
-          Benoît: [{ 1020: benoit[26] }],
-        },
+        seance: 26,
       },
     },
     {
@@ -430,49 +288,37 @@ const sidebars = {
         evaluation: "Remise TP3 (15%)",
         avancementLabel: "TP3 - Remis",
         avancement: 1,
-        calendrier: {
-          Joris: [{ 1010: joris[27] }],
-          Benoît: [{ 1020: benoit[27] }],
-        },
+        seance: 27,
       },
     },
     {
       type: "doc",
-      label: "28 - Correction TP3, stratégie",
-      id: "cours/correction-tp3",
-      customProps: {
-        description: "Correction du TP3 et stratégie pour l'examen final",
-        calendrier: {
-          Joris: [{ 1010: joris[28] }],
-          Benoît: [{ 1020: benoit[28] }],
-        },
-      },
-    },
-    {
-      type: "doc",
-      label: "29 - Formatif final 💻",
+      label: "28 - Formatif final 💻",
       id: "cours/formatif-final",
       customProps: {
-        description: "Examens finaux des sessions passées, à faire sans IA",
+        description: "Correction TP3, stratégie et examens finaux des sessions passées, à faire sans IA",
         evaluation: "💻 Formatif, sans IA",
-        calendrier: {
-          Joris: [{ 1010: joris[29] }],
-          Benoît: [{ 1020: benoit[29] }],
-        },
+        seance: 28,
       },
     },
     {
       type: "doc",
-      label: "30 - Examen final 💻",
+      label: "29 - Examen final 💻",
       id: "cours/examen",
       className: "examen",
       customProps: {
         description: "Papier + machine, sans IA",
         evaluation: "💻 Examen final (25%)",
-        calendrier: {
-          Joris: [{ 1010: joris[30] }],
-          Benoît: [{ 1020: benoit[30] }],
-        },
+        seance: 29,
+      },
+    },
+    {
+      type: "doc",
+      label: "30 - Revue des copies (optionnelle)",
+      id: "cours/revue-copies",
+      customProps: {
+        description: "Séance optionnelle : consultation et révision des copies de l'examen final",
+        seance: 30,
       },
     },
     {

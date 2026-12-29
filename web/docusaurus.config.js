@@ -35,6 +35,19 @@ const config = {
     locales: ["fr"],
   },
 
+  // Tous les sites de info.cegepmontpetit.ca partagent le même localStorage. Un
+  // thème inconnu de Docusaurus (ex. : « clair », enregistré par le site du
+  // département en novembre 2026) cache le logo et l'icône du bouton de thème.
+  // Il est donc effacé avant que Docusaurus le lise.
+  headTags: [
+    {
+      tagName: "script",
+      attributes: {},
+      innerHTML:
+        'try { if (!["light", "dark"].includes(localStorage.getItem("theme"))) localStorage.removeItem("theme"); } catch {}',
+    },
+  ],
+
   themes: ["@docusaurus/theme-mermaid"],
 
   presets: [
@@ -130,14 +143,15 @@ const config = {
           siteConfig.nom
         }. CÉGEP Édouard-Montpetit.`,
       },
-      // Décommenter et remplir pour activer l'indexation des pages par le moteur de recherche local
-      // algolia: {
-      //   appId: '',
-      //   apiKey: '',
-      //   indexName: '',
-      //   contextualSearch: true,
-      //   searchPagePath: 'search',
-      // },
+      // Recherche Algolia (DocSearch), même configuration que 5N6 — vérifier/créer l'index « 4M6 » dans Algolia
+      algolia: {
+        container: "#docsearch",
+        appId: "JXEBS5YLBJ",
+        apiKey: "9092f1b80fb1857cb63daf95e1b402ec",
+        indexName: "4M6",
+        contextualSearch: false,
+        searchPagePath: "search",
+      },
       prism: {
         theme: lightCodeTheme,
         darkTheme: darkCodeTheme,
